@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083919-CE47-CuntzIntegralFourierZeroFreeColumn",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$. An integral Fourier matrix of dimension $n$ is a matrix $s=(s_{ij})\\in\\mathbb{Z}^{n\\times n}$ for which there exist positive real numbers $d_1,\\ldots,d_n$ satisfying the following conditions (indices range from $1$ to $n$).\n\n1. $s_{i1}=1$ for every $i$, and $\\det(s)\\ne 0$.\n2. $ss^{\\mathsf T}=\\operatorname{diag}(d_1,\\ldots,d_n)$.\n3. $\\sqrt{d_j}\\,s_{ij}=\\sqrt{d_i}\\,s_{ji}$ for every $i,j$, with positive square roots.\n4. For every $i,j,\\ell$, the structure constant $N_{ij\\ell}=\\sum_{r=1}^n s_{ri}s_{rj}s_{r\\ell}/d_r$ is an integer.\n\nDoes there exist an integral Fourier matrix of some positive dimension and a column $k$ such that\n$$\n(\\forall i,\\ s_{ik}\\ne 0)\\quad\\land\\quad(\\exists i,\\ s_{ik}\\ne 1\\ \\land\\ s_{ik}\\ne -1)?\n$$\nThe formal target is this existential assertion.",
+          "title": "Cuntz’s integral Fourier matrix question on zero-free columns (Section 7, Question (5))",
+          "value": "The question tests how the integrality and orthogonality of Fourier matrices constrain the entries of whole columns. A resolution gives a structural restriction relevant to the classification of integral Fourier matrices."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$。$n$ 阶整傅里叶矩阵是指矩阵 $s=(s_{ij})\\in\\mathbb{Z}^{n\\times n}$，存在正实数 $d_1,\\ldots,d_n$ 使其满足下列条件（各指标均从 $1$ 到 $n$）。\n\n1. 对每个 $i$，$s_{i1}=1$，且 $\\det(s)\\ne 0$。\n2. $ss^{\\mathsf T}=\\operatorname{diag}(d_1,\\ldots,d_n)$。\n3. 对任意 $i,j$，$\\sqrt{d_j}\\,s_{ij}=\\sqrt{d_i}\\,s_{ji}$，其中平方根均取正值。\n4. 对任意 $i,j,\\ell$，结构常数 $N_{ij\\ell}=\\sum_{r=1}^n s_{ri}s_{rj}s_{r\\ell}/d_r$ 为整数。\n\n是否存在某个正整数阶数的整傅里叶矩阵及一列 $k$，使得\n$$\n(\\forall i,\\ s_{ik}\\ne 0)\\quad\\land\\quad(\\exists i,\\ s_{ik}\\ne 1\\ \\land\\ s_{ik}\\ne -1)\n$$\n形式化目标为上述存在性命题。",
+          "title": "Cuntz 整傅里叶矩阵的无零元列问题（第 7 节第 (5) 问）",
+          "value": "本题考察整性和正交性对傅里叶矩阵整列元素的限制。其解答为整傅里叶矩阵的分类提供结构性约束。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michael Cuntz"
+        ],
+        "locator": "§7, Question (5), arXiv p. 21 (journal p. 380). Definition 4.1(1)–(4), arXiv pp. 8–9, and the positive square-root convention in Definition 3.1, pp. 3–4.",
+        "path": "README.md",
+        "prior_credit": "Michael Cuntz poses the existence question in §7(5). The TrureTuring project gives a complete formal refutation in D5.S3.Fourier.CuntzZeroFreeColumnRefutation.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. It excludes a zero-free column with an entry different from both 1 and −1 in every positive dimension.",
+        "revision": "70d90d9fa7a6d8145db2455f5ac5e06362c075a0",
+        "sha256": "cd752c56e5d1fad6e176c9d04283dda025265e04e1938049d337464978eca7b0"
+      },
+      "state": "preparing",
+      "target_digest": "4248dcf2a23106fe08fc8548383403a0319b7b2b3a96df77b2f1d81694104395"
+    }
+  }
 }
