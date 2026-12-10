@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive dimension supplies the first index. The dimension-one matrix (1) has a single column consisting of 1, so it cannot satisfy the final witness conditions.",
+      "clause": "matrix-domain",
+      "conclusion": "The domain contains every positive finite dimension allowed by the source term integral Fourier matrix. The claim seeks one admissible matrix and one column witness.",
+      "definitions": "Fin n indexes both rows and columns, with source indices 1 through n represented by Lean indices 0 through n − 1. Matrix entries have type ℤ and each component of d has type ℝ.",
+      "dependencies": "The target uses the finite index type Fin n and the standard matrix type from Mathlib. The nested definition binds d explicitly and applies the local FourierAxioms.",
+      "hypotheses": "The Fourier predicate requires the entire defining conjunction on the same s and d. Its positive-square-root clause is equivalent to positivity of each real d_i.",
+      "nonvacuity": "Cuntz gives the matrix (1) on page 4. With d_1 = 1 its determinant, Gram identity, symmetry and single structure constant satisfy the stated matrix axioms.",
+      "quantifiers": "The target existentially binds a natural number n, a proof of 0 < n and an integer square matrix of that size. The matrix predicate then binds one real-valued family d on the same index set.",
+      "scope_and_credit": "This is the integral Fourier matrix domain of Cuntz’s Definition 4.1(1)–(4) as used in the existence question in §7(5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first column is defined because hn supplies 0 < n. In dimension one its entry also gives determinant 1.",
+      "clause": "normalization-and-determinant",
+      "conclusion": "The first column is entrywise 1 and the whole matrix is nonsingular. The column named in the question is quantified separately.",
+      "definitions": "The value 0 of the bounded index ⟨0, hn⟩ represents source column 1. Matrix.det s is the ordinary determinant of the integer matrix.",
+      "dependencies": "The index constructor uses the supplied proof of positive dimension. Matrix.det is used with its standard integer scalar type.",
+      "hypotheses": "The source’s normalization equation and determinant inequality are both represented. Every first-column entry equals 1 and the determinant is nonzero.",
+      "nonvacuity": "The one-by-one matrix with sole entry 1 supplies a concrete instance of the first-column and determinant conditions.",
+      "quantifiers": "The first-column equation holds for every row i in Fin n. The determinant condition applies once to the full square matrix s.",
+      "scope_and_credit": "These requirements reproduce Cuntz’s Definition 4.1(1). The normalization applies before the choice of the witness column.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the only diagonal equation is d_1 = 1. For n > 1 the off-diagonal equations impose row orthogonality.",
+      "clause": "row-gram",
+      "conclusion": "The formal identity is s times its transpose in that order. It fixes the stated row normalization used in symmetrization and the structure constants.",
+      "definitions": "Casting s to real entries and multiplying it by its transpose gives the row Gram matrix. Matrix.diagonal d puts d_i at (i,i) and zero at every off-diagonal position.",
+      "dependencies": "The real cast preserves the integer entries and their products. Mathlib matrix multiplication, transpose and diagonal implement the displayed identity.",
+      "hypotheses": "The matrix equation gives pairwise orthogonal rows and fixes d_i as the sum of the squares of entries in row i. Each diagonal value is positive for an admissible matrix.",
+      "nonvacuity": "The matrix (1) with d_1 = 1 satisfies the Gram equality, and the source’s two-by-two example has both norms equal to 2.",
+      "quantifiers": "The equality of finite matrices entails equality at every row pair. The same family d gives the diagonal values that occur throughout the defining axioms.",
+      "scope_and_credit": "Definition 4.1(2) gives the defining equation and Lemma 3.5 uses row norms. The explanatory index order in Definition 3.1 differs from that equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For i = j both sides agree directly. Positive roots permit the equivalent description by division of each row by its own root.",
+      "clause": "positive-symmetrization",
+      "conclusion": "The left side is √d_j times s_ij and the right side is √d_i times s_ji. This is the source’s condition for symmetrization.",
+      "definitions": "Real.sqrt denotes the nonnegative real square root, made strictly positive by the positivity conjunct. The matrix entries are cast to ℝ for multiplication.",
+      "dependencies": "This clause uses Real.sqrt and the real casts of the two integer entries. Its positive-root convention depends on the earlier clause of FourierAxioms.",
+      "hypotheses": "The positive square roots of d_i and d_j exist by the shared positivity condition. The two terms in the displayed equation use the opposite row’s norm.",
+      "nonvacuity": "Cuntz’s two-by-two matrix in Example 1 has equal positive norms and is symmetric, so it satisfies this equation for every pair.",
+      "quantifiers": "Every ordered pair i,j is checked in Fin n. The preceding positivity conjunct is universally quantified over the same index set.",
+      "scope_and_credit": "Cuntz states the symmetry equation in Definition 4.1(3) and explicitly chooses the positive square root in Definition 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated column indices are allowed in the triple. In dimension one the unique structure constant is 1.",
+      "clause": "integral-structure-constants",
+      "conclusion": "The formal sum is exactly N_{ijℓ} in Definition 4.1(4), with Lean’s l for ℓ and k for the running index r.",
+      "definitions": "The real sum multiplies three entries from the same row in columns i, j and ℓ and divides their product by that row’s d_r. Equality to a cast integer expresses integrality.",
+      "dependencies": "The finite sum uses Mathlib BigOperators in ℝ and casts its independent integer witness to ℝ. The real division uses the same d as the Gram equation.",
+      "hypotheses": "The row norms are positive and all denominators are therefore nonzero. The integer witness is free to have any sign, as specified in the manuscript assumptions.",
+      "nonvacuity": "The matrix (1) with d_1 = 1 gives the integer witness 1 for its only triple. The source also allows examples with negative coefficients.",
+      "quantifiers": "For every triple i,j,ℓ there exists an integer z for that triple. The summation index independently ranges over every row of s.",
+      "scope_and_credit": "Cuntz requires integrality in Definition 4.1(4). Section 2 expressly allows negative constants, and §7(3) supplies a separate sign restriction for its own question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Definition 4.1’s requirements that d_1 be a square and that the degree congruences hold apply to congruence multiplication tables. The matrix definition used here ends at condition (4).",
+      "clause": "defining-assumptions",
+      "conclusion": "The matrix predicate admits the whole source class with the four stated defining conditions, including every sign of the integral constants.",
+      "definitions": "The diagonal of the row Gram matrix determines the real vector d componentwise. The root inequality in the manuscript is represented directly by 0 < Real.sqrt (d i).",
+      "dependencies": "IsIntegralFourierMatrix packages a witness d with all axioms on that same d. The target imports matrix determinants and the real square root from Mathlib.",
+      "hypotheses": "The conjunction imposes first-column normalization, nonsingularity, positive roots, the Gram equation, symmetrization and exact integral structure constants.",
+      "nonvacuity": "Example 1 supplies a dimension-two matrix satisfying the assumptions. The all-one first column in that example shows the zero-free condition itself is feasible.",
+      "quantifiers": "The assumption paragraph applies to any positive dimension and to the single s and d used in all four defining conditions.",
+      "scope_and_credit": "Cuntz’s question uses integral Fourier matrices. The further conditions on congruence multiplication tables and modular data belong to the paper’s other questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first column is always zero-free and contains only 1, so it cannot witness the second condition. The two inequalities apply to one and the same row.",
+      "clause": "zero-free-column-existence",
+      "conclusion": "Lean declares the positive existential assertion as wishpool_target_prop. An answer in the negative has the type ¬ wishpool_target_prop.",
+      "definitions": "A zero-free column has every s_ik unequal to zero. For an integer entry, the source condition s_ik ≠ ±1 requires both s_ik ≠ 1 and s_ik ≠ −1.",
+      "dependencies": "The final two row quantifiers use Fin n and read entries of the same s and k. Absolute values and a separate column witness are unnecessary for the stated inequalities.",
+      "hypotheses": "The matrix satisfies the full integral Fourier matrix predicate before the final column requirement. Rows in both subformulas range over the selected matrix.",
+      "nonvacuity": "The source’s matrix (1) meets all matrix axioms and its column meets the universal nonzero condition. The remaining conjunct expresses the substantive existence test.",
+      "quantifiers": "There exist n, an admissible s and a column k. In that same k every row is nonzero and there exists a row whose entry differs from both unit values.",
+      "scope_and_credit": "Michael Cuntz posed this question in the 2008 preprint. The separate TrureTuring result at the fixed commit refutes precisely the registered existential assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9195e9e3104b270b1bae01742bc5c6909db5eab641832a3ed6a925f18bad893c",
+  "repository": "lean4human/L4H-20261210-083919-CE47-CuntzIntegralFourierZeroFreeColumn",
+  "reviewer_operation": "site-review-zBx7QrHjrSOzY75CV0NKEHzzIkGc0ItdlPTaB3YngVU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the positive finite matrix domain, all four conditions in Definition 4.1(1)–(4), the positive-root convention from Definition 3.1, and both row conditions on one existentially chosen column from §7(5). The diagonal equation fixes row norms and the integer witnesses allow every sign. Each defining obligation and the existential direction has an exact manuscript and Target.lean anchor. The original question and the subsequent TrureTuring refutation carry distinct source credit.",
+  "source_digest": "cd752c56e5d1fad6e176c9d04283dda025265e04e1938049d337464978eca7b0",
+  "target_id": "proposition"
+}
