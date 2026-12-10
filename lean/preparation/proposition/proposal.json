@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$. An integral Fourier matrix of dimension $n$ is a matrix $s=(s_{ij})\\in\\mathbb{Z}^{n\\times n}$ for which there exist positive real numbers $d_1,\\ldots,d_n$ satisfying the following conditions (indices range from $1$ to $n$).",
+      "id": "matrix-domain",
+      "lean_fragment": "def CuntzZeroFreeColumn.IsIntegralFourierMatrix {n : ℕ} (hn : 0 < n)\n    (s : Matrix (Fin n) (Fin n) ℤ) : Prop :=\n  ∃ d : Fin n → ℝ, CuntzZeroFreeColumn.FourierAxioms hn s d\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (hn : 0 < n) (s : Matrix (Fin n) (Fin n) ℤ),\n    CuntzZeroFreeColumn.IsIntegralFourierMatrix hn s ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $s_{i1}=1$ for every $i$, and $\\det(s)\\ne 0$.",
+      "id": "normalization-and-determinant",
+      "lean_fragment": "  (∀ i : Fin n, s i ⟨0, hn⟩ = 1) ∧\n  Matrix.det s ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. $ss^{\\mathsf T}=\\operatorname{diag}(d_1,\\ldots,d_n)$.",
+      "id": "row-gram",
+      "lean_fragment": "  (s.map (Int.cast : ℤ → ℝ)) * (s.map (Int.cast : ℤ → ℝ)).transpose =\n    Matrix.diagonal d ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. $\\sqrt{d_j}\\,s_{ij}=\\sqrt{d_i}\\,s_{ji}$ for every $i,j$, with positive square roots.",
+      "id": "positive-symmetrization",
+      "lean_fragment": "  (∀ (i j : Fin n), Real.sqrt (d j) * (s i j : ℝ) =\n    Real.sqrt (d i) * (s j i : ℝ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4. For every $i,j,\\ell$, the structure constant $N_{ij\\ell}=\\sum_{r=1}^n s_{ri}s_{rj}s_{r\\ell}/d_r$ is an integer.",
+      "id": "integral-structure-constants",
+      "lean_fragment": "  (∀ (i j l : Fin n), ∃ z : ℤ,\n    (∑ k : Fin n, (s k i : ℝ) * (s k j : ℝ) * (s k l : ℝ) / d k) = (z : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dimension $n$ is any positive integer. The four defining conditions above apply to $s$, with $d_i$ fixed by the diagonal of $ss^{\\mathsf T}$ and $\\sqrt{d_i}>0$. Structure constants may be positive, zero, or negative. The question concerns integral Fourier matrices as in Definition 4.1(1)–(4).",
+      "id": "defining-assumptions",
+      "lean_fragment": "  (∀ i : Fin n, s i ⟨0, hn⟩ = 1) ∧\n  Matrix.det s ≠ 0 ∧\n  (∀ i : Fin n, 0 < Real.sqrt (d i)) ∧\n  (s.map (Int.cast : ℤ → ℝ)) * (s.map (Int.cast : ℤ → ℝ)).transpose =\n    Matrix.diagonal d ∧\n  (∀ (i j : Fin n), Real.sqrt (d j) * (s i j : ℝ) =\n    Real.sqrt (d i) * (s j i : ℝ)) ∧\n  (∀ (i j l : Fin n), ∃ z : ℤ,\n    (∑ k : Fin n, (s k i : ℝ) * (s k j : ℝ) * (s k l : ℝ) / d k) = (z : ℝ))\n\ndef CuntzZeroFreeColumn.IsIntegralFourierMatrix {n : ℕ} (hn : 0 < n)\n    (s : Matrix (Fin n) (Fin n) ℤ) : Prop :=\n  ∃ d : Fin n → ℝ, CuntzZeroFreeColumn.FourierAxioms hn s d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist an integral Fourier matrix of some positive dimension and a column $k$ such that\n$$\n(\\forall i,\\ s_{ik}\\ne 0)\\quad\\land\\quad(\\exists i,\\ s_{ik}\\ne 1\\ \\land\\ s_{ik}\\ne -1)?\n$$\nThe formal target is this existential assertion.",
+      "id": "zero-free-column-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (hn : 0 < n) (s : Matrix (Fin n) (Fin n) ℤ),\n    CuntzZeroFreeColumn.IsIntegralFourierMatrix hn s ∧\n      ∃ k : Fin n, (∀ i : Fin n, s i k ≠ 0) ∧\n        ∃ i : Fin n, s i k ≠ 1 ∧ s i k ≠ -1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-70d90d9fa7a6d8145db2455f5ac5e06362c075a0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the existence question of §7(5) in arbitrary positive dimension and encodes all four defining axioms of an integral Fourier matrix.",
+      "credit": "Michael Cuntz posed the question in Integral modular data and congruences. The TrureTuring project gives the complete formal refutation in CuntzZeroFreeColumnRefutation.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The question tests whether the integral entries and orthogonal rows of an integral Fourier matrix force every entry of a zero-free column to be a unit.",
+      "statement": "Let $n\\ge 1$. An integral Fourier matrix of dimension $n$ is a matrix $s=(s_{ij})\\in\\mathbb{Z}^{n\\times n}$ for which there exist positive real numbers $d_1,\\ldots,d_n$ satisfying the following conditions (indices range from $1$ to $n$).\n\n1. $s_{i1}=1$ for every $i$, and $\\det(s)\\ne 0$.\n2. $ss^{\\mathsf T}=\\operatorname{diag}(d_1,\\ldots,d_n)$.\n3. $\\sqrt{d_j}\\,s_{ij}=\\sqrt{d_i}\\,s_{ji}$ for every $i,j$, with positive square roots.\n4. For every $i,j,\\ell$, the structure constant $N_{ij\\ell}=\\sum_{r=1}^n s_{ri}s_{rj}s_{r\\ell}/d_r$ is an integer.\n\nDoes there exist an integral Fourier matrix of some positive dimension and a column $k$ such that\n$$\n(\\forall i,\\ s_{ik}\\ne 0)\\quad\\land\\quad(\\exists i,\\ s_{ik}\\ne 1\\ \\land\\ s_{ik}\\ne -1)?\n$$\nThe formal target is this existential assertion.",
+      "title": "Cuntz’s integral Fourier matrix question on zero-free columns (Section 7, Question (5))"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留第 7 节第 (5) 问的存在性方向，并对任意正阶数采用定义 4.1 的四项整傅里叶矩阵条件。",
+      "credit": "Michael Cuntz 在《Integral modular data and congruences》中提出本题。TrureTuring 项目在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 CuntzZeroFreeColumnRefutation.result 给出完整形式化否证。",
+      "motivation": "本题考察整傅里叶矩阵的整性和行正交性是否迫使无零元列的每个元素都是整数单位。",
+      "statement": "设 $n\\ge 1$。$n$ 阶整傅里叶矩阵是指矩阵 $s=(s_{ij})\\in\\mathbb{Z}^{n\\times n}$，存在正实数 $d_1,\\ldots,d_n$ 使其满足下列条件（各指标均从 $1$ 到 $n$）。\n\n1. 对每个 $i$，$s_{i1}=1$，且 $\\det(s)\\ne 0$。\n2. $ss^{\\mathsf T}=\\operatorname{diag}(d_1,\\ldots,d_n)$。\n3. 对任意 $i,j$，$\\sqrt{d_j}\\,s_{ij}=\\sqrt{d_i}\\,s_{ji}$，其中平方根均取正值。\n4. 对任意 $i,j,\\ell$，结构常数 $N_{ij\\ell}=\\sum_{r=1}^n s_{ri}s_{rj}s_{r\\ell}/d_r$ 为整数。\n\n是否存在某个正整数阶数的整傅里叶矩阵及一列 $k$，使得\n$$\n(\\forall i,\\ s_{ik}\\ne 0)\\quad\\land\\quad(\\exists i,\\ s_{ik}\\ne 1\\ \\land\\ s_{ik}\\ne -1)\n$$\n形式化目标为上述存在性命题。",
+      "title": "Cuntz 整傅里叶矩阵的无零元列问题（第 7 节第 (5) 问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083919-CE47-CuntzIntegralFourierZeroFreeColumn",
+  "review_scope": {
+    "boundary_cases": "The first index exists in every permitted dimension. In dimension one the sole column consists of 1, so that dimension cannot supply the requested nonunit. Positive real norms make every denominator nonzero.",
+    "correspondence": {
+      "conclusion": "The target seeks one admissible matrix and one column with every entry nonzero and at least one entry different from both 1 and −1.",
+      "correspondence": "Fin n reconciles the two index conventions by shifting each source index down by one. Real casts represent the Gram, square-root and summation formulas, and equality to an integer cast records integrality.",
+      "definitions": "Definition 4.1(1)–(4) gives the integral Fourier matrix axioms on pages 8–9. Definition 3.1 chooses positive square roots on page 4.",
+      "hypotheses": "The matrix is square over ℤ, has positive size and has first column all 1. Its determinant is nonzero, its row Gram matrix is diagonal, it is symmetrizable by the given roots, and all triple structure constants are integers.",
+      "reviewer": "site-review-zBx7QrHjrSOzY75CV0NKEHzzIkGc0ItdlPTaB3YngVU",
+      "scope": "The target is the existence assertion of Question (5). Its domain is Definition 4.1’s integral Fourier matrices with unrestricted coefficient signs, and the registered history is the original open question.",
+      "source_statement": "The fixed arXiv v2 preprint asks in §7(5), page 21, whether some integral Fourier matrix has a zero-free column with an entry outside the two integer units."
+    },
+    "dependencies": "The frozen target imports Mathlib’s matrix determinant and real square root modules. It gives the proposition in local definitions of the Fourier axioms and existential claim.",
+    "domains": "The dimension is ℕ with 0 < n, indices are Fin n, matrix entries are ℤ, row norms are ℝ and each structure constant has an independent integer witness.",
+    "nonvacuity": "Cuntz gives the one-by-one matrix (1) on page 4 and a two-by-two example immediately after it. These exhibit admissible matrices, and their first columns meet the zero-free condition.",
+    "preparer": "site-publication-70d90d9fa7a6d8145db2455f5ac5e06362c075a0",
+    "reviewer": "site-review-zBx7QrHjrSOzY75CV0NKEHzzIkGc0ItdlPTaB3YngVU",
+    "source_sha256": "cd752c56e5d1fad6e176c9d04283dda025265e04e1938049d337464978eca7b0",
+    "target_digest": "4248dcf2a23106fe08fc8548383403a0319b7b2b3a96df77b2f1d81694104395"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael Cuntz"
+    ],
+    "locator": "§7, Question (5), arXiv p. 21 (journal p. 380). Definition 4.1(1)–(4), arXiv pp. 8–9, and the positive square-root convention in Definition 3.1, pp. 3–4.",
+    "path": "README.md",
+    "prior_credit": "Michael Cuntz poses the existence question in §7(5). The TrureTuring project gives a complete formal refutation in D5.S3.Fourier.CuntzZeroFreeColumnRefutation.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. It excludes a zero-free column with an entry different from both 1 and −1 in every positive dimension.",
+    "revision": "70d90d9fa7a6d8145db2455f5ac5e06362c075a0",
+    "sha256": "cd752c56e5d1fad6e176c9d04283dda025265e04e1938049d337464978eca7b0"
+  },
+  "source_digest": "cd752c56e5d1fad6e176c9d04283dda025265e04e1938049d337464978eca7b0",
+  "sources": {
+    "README.md": {
+      "sha256": "cd752c56e5d1fad6e176c9d04283dda025265e04e1938049d337464978eca7b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.Analysis.Real.Sqrt\n\nopen scoped BigOperators\n\ndef CuntzZeroFreeColumn.FourierAxioms {n : ℕ} (hn : 0 < n)\n    (s : Matrix (Fin n) (Fin n) ℤ) (d : Fin n → ℝ) : Prop :=\n  (∀ i : Fin n, s i ⟨0, hn⟩ = 1) ∧\n  Matrix.det s ≠ 0 ∧\n  (∀ i : Fin n, 0 < Real.sqrt (d i)) ∧\n  (s.map (Int.cast : ℤ → ℝ)) * (s.map (Int.cast : ℤ → ℝ)).transpose =\n    Matrix.diagonal d ∧\n  (∀ (i j : Fin n), Real.sqrt (d j) * (s i j : ℝ) =\n    Real.sqrt (d i) * (s j i : ℝ)) ∧\n  (∀ (i j l : Fin n), ∃ z : ℤ,\n    (∑ k : Fin n, (s k i : ℝ) * (s k j : ℝ) * (s k l : ℝ) / d k) = (z : ℝ))\n\ndef CuntzZeroFreeColumn.IsIntegralFourierMatrix {n : ℕ} (hn : 0 < n)\n    (s : Matrix (Fin n) (Fin n) ℤ) : Prop :=\n  ∃ d : Fin n → ℝ, CuntzZeroFreeColumn.FourierAxioms hn s d\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (hn : 0 < n) (s : Matrix (Fin n) (Fin n) ℤ),\n    CuntzZeroFreeColumn.IsIntegralFourierMatrix hn s ∧\n      ∃ k : Fin n, (∀ i : Fin n, s i k ≠ 0) ∧\n        ∃ i : Fin n, s i k ≠ 1 ∧ s i k ≠ -1\n",
+    "state": "preparing",
+    "target_digest": "4248dcf2a23106fe08fc8548383403a0319b7b2b3a96df77b2f1d81694104395"
+  },
+  "target_id": "proposition"
+}
