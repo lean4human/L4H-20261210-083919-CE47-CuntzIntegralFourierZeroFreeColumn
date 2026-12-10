@@ -24,6 +24,30 @@
           "value": "本题考察整性和正交性对傅里叶矩阵整列元素的限制。其解答为整傅里叶矩阵的分类提供结构性约束。"
         }
       },
+      "review": {
+        "boundary_cases": "The first index exists in every permitted dimension. In dimension one the sole column consists of 1, so that dimension cannot supply the requested nonunit. Positive real norms make every denominator nonzero.",
+        "correspondence": {
+          "conclusion": "The target seeks one admissible matrix and one column with every entry nonzero and at least one entry different from both 1 and −1.",
+          "correspondence": "Fin n reconciles the two index conventions by shifting each source index down by one. Real casts represent the Gram, square-root and summation formulas, and equality to an integer cast records integrality.",
+          "definitions": "Definition 4.1(1)–(4) gives the integral Fourier matrix axioms on pages 8–9. Definition 3.1 chooses positive square roots on page 4.",
+          "hypotheses": "The matrix is square over ℤ, has positive size and has first column all 1. Its determinant is nonzero, its row Gram matrix is diagonal, it is symmetrizable by the given roots, and all triple structure constants are integers.",
+          "reviewer": "site-review-zBx7QrHjrSOzY75CV0NKEHzzIkGc0ItdlPTaB3YngVU",
+          "scope": "The target is the existence assertion of Question (5). Its domain is Definition 4.1’s integral Fourier matrices with unrestricted coefficient signs, and the registered history is the original open question.",
+          "source_statement": "The fixed arXiv v2 preprint asks in §7(5), page 21, whether some integral Fourier matrix has a zero-free column with an entry outside the two integer units."
+        },
+        "dependencies": "The frozen target imports Mathlib’s matrix determinant and real square root modules. It gives the proposition in local definitions of the Fourier axioms and existential claim.",
+        "domains": "The dimension is ℕ with 0 < n, indices are Fin n, matrix entries are ℤ, row norms are ℝ and each structure constant has an independent integer witness.",
+        "evidence": {
+          "audit_sha256": "235f7164ba51db5b0f56b93f6ac2ec240ef3810ced112a7393b9cd7b737d5ee5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9195e9e3104b270b1bae01742bc5c6909db5eab641832a3ed6a925f18bad893c"
+        },
+        "nonvacuity": "Cuntz gives the one-by-one matrix (1) on page 4 and a two-by-two example immediately after it. These exhibit admissible matrices, and their first columns meet the zero-free condition.",
+        "preparer": "site-publication-70d90d9fa7a6d8145db2455f5ac5e06362c075a0",
+        "reviewer": "site-review-zBx7QrHjrSOzY75CV0NKEHzzIkGc0ItdlPTaB3YngVU",
+        "source_sha256": "cd752c56e5d1fad6e176c9d04283dda025265e04e1938049d337464978eca7b0",
+        "target_digest": "4248dcf2a23106fe08fc8548383403a0319b7b2b3a96df77b2f1d81694104395"
+      },
       "source": {
         "authors": [
           "Michael Cuntz"
@@ -34,7 +58,7 @@
         "revision": "70d90d9fa7a6d8145db2455f5ac5e06362c075a0",
         "sha256": "cd752c56e5d1fad6e176c9d04283dda025265e04e1938049d337464978eca7b0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4248dcf2a23106fe08fc8548383403a0319b7b2b3a96df77b2f1d81694104395"
     }
   }
